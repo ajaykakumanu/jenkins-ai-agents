@@ -1,0 +1,31 @@
+{
+  "jenkins-mcp-bootstrap": {
+    "activeProfile": "DEV",
+    "profiles": {
+      "DEV": {
+        "jenkins": {
+          "url": "https://your-jenkins-url",
+          "username": "your-azure-auth-username",
+          "token": "your-jenkins-api-token"
+        },
+        "keyVaultName": "your-key-vault-name",
+        "tokenSecretName": "your-jenkins-token-secret-name",
+        "subscriptionId": "your-azure-subscription-id",
+        "subscriptionName": "your-azure-subscription-name",
+        "environment": "development"
+      },
+      "PROD": {
+        "jenkins": {
+          "url": "https://your-jenkins-url",
+          "username": "your-azure-auth-username",
+          "token": "your-jenkins-api-token"
+        },
+        "keyVaultName": "your-key-vault-name",
+        "tokenSecretName": "your-jenkins-token-secret-name",
+        "subscriptionId": "your-azure-subscription-id",
+        "subscriptionName": "your-azure-subscription-name",
+        "environment": "production"
+      }
+    }
+  }
+}

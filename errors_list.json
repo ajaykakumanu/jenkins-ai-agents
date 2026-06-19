@@ -1,0 +1,170 @@
+{
+  "rules": [
+    {
+      "error": "timeout",
+      "match_patterns": [
+        "timed out",
+        "timeout",
+        "read timed out",
+        "connection timed out"
+      ],
+      "recommended_action": "retry",
+      "max_retries": 3,
+      "retry_policy": {
+        "strategy": "exponential_backoff",
+        "initial_delay_seconds": 30,
+        "max_delay_seconds": 300
+      }
+    },
+    {
+      "error": "artifactory_auth",
+      "match_patterns": [
+        "artifactory unauthorized",
+        "artifactory 401",
+        "artifactory 403",
+        "jfrog unauthorized",
+        "jfrog 401",
+        "jfrog 403"
+      ],
+      "recommended_action": "check_credentials",
+      "message": "Verify Artifactory credentials, token, and permissions before retrying."
+    },
+    {
+      "error": "authentication_failure",
+      "match_patterns": [
+        "401",
+        "unauthorized",
+        "invalid token",
+        "authentication failed",
+        "bad credentials"
+      ],
+      "recommended_action": "check_credentials",
+      "message": "Verify Jenkins or upstream system credentials, tokens, and permissions before retrying."
+    },
+    {
+      "error": "api_error",
+      "match_patterns": [
+        "http 500",
+        "http 502",
+        "http 503",
+        "http 504",
+        "service unavailable",
+        "bad gateway",
+        "gateway timeout",
+        "too many requests",
+        "429"
+      ],
+      "recommended_action": "retry",
+      "max_retries": 3,
+      "retry_policy": {
+        "strategy": "fixed_delay",
+        "delay_seconds": 60
+      }
+    },
+    {
+      "error": "disk_space",
+      "match_patterns": [
+        "no space left on device",
+        "disk full",
+        "not enough space"
+      ],
+      "recommended_action": "cleanup_workspace",
+      "message": "Free disk space on the agent before retrying."
+    },
+    {
+      "error": "network_error",
+      "match_patterns": [
+        "connection reset",
+        "connection refused",
+        "network is unreachable",
+        "host unreachable",
+        "temporary failure in name resolution",
+        "could not resolve host"
+      ],
+      "recommended_action": "retry",
+      "max_retries": 3,
+      "retry_policy": {
+        "strategy": "fixed_delay",
+        "delay_seconds": 60
+      }
+    },
+    {
+      "error": "temporary_connection_failure",
+      "match_patterns": [
+        "temporarily unavailable",
+        "temporary connection failure",
+        "remote end closed connection",
+        "connection closed unexpectedly"
+      ],
+      "recommended_action": "retry",
+      "max_retries": 3,
+      "retry_policy": {
+        "strategy": "fixed_delay",
+        "delay_seconds": 60
+      }
+    },
+    {
+      "error": "transient_dependency_fetch_error",
+      "match_patterns": [
+        "failed to transfer",
+        "could not transfer artifact",
+        "failed to fetch",
+        "unable to download",
+        "received status code 502",
+        "received status code 503",
+        "received status code 504"
+      ],
+      "recommended_action": "retry",
+      "max_retries": 2,
+      "retry_policy": {
+        "strategy": "exponential_backoff",
+        "initial_delay_seconds": 45,
+        "max_delay_seconds": 180
+      }
+    },
+    {
+      "error": "code_test_failure",
+      "match_patterns": [
+        "tests failed",
+        "test failures",
+        "assertionerror",
+        "compilation failed",
+        "compile error",
+        "build step failed",
+        "script returned exit code",
+        "finished: unstable"
+      ],
+      "recommended_action": "search_github_commits",
+      "message": "Check recent GitHub commits for compile or test regressions before rerunning."
+    },
+    {
+      "error": "bad_configuration",
+      "match_patterns": [
+        "invalid configuration",
+        "bad configuration",
+        "misconfigured",
+        "missing credential",
+        "configuration error"
+      ],
+      "recommended_action": "compare_last_successful_run",
+      "message": "Compare this run against the last successful build to isolate the configuration change."
+    },
+    {
+      "error": "missing_file",
+      "match_patterns": [
+        "no such file",
+        "file not found",
+        "cannot find the path",
+        "module not found",
+        "missing file"
+      ],
+      "recommended_action": "compare_last_successful_run",
+      "message": "Compare with the last successful run and restore the missing file or dependency."
+    },
+    {
+      "error": "unknown_failure",
+      "recommended_action": "escalate",
+      "message": "Collect more logs and escalate to the owning team."
+    }
+  ]
+}
